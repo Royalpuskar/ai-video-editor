@@ -2,7 +2,8 @@
 """Local Frameforge server. Binds to localhost and shells out to FFmpeg safely."""
 from __future__ import annotations
 
-import cgi
+from email.parser import BytesParser
+from email.policy import default as email_policy
 import json
 import mimetypes
 import os
@@ -80,9 +81,15 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def video_source(self, video_id: str) -> Path | None:
+        if not VIDEO_ID.fullmatch(video_id):
+            return None
+        matches = list((DATA / video_id).glob("source.*"))
+        return matches[0] if len(matches) == 1 and matches[0].is_file() else None
+
     def serve_media(self, video_id: str) -> None:
-        path = DATA / video_id / "source"
-        if not VIDEO_ID.fullmatch(video_id) or not path.is_file():
+        path = self.video_source(video_id)
+        if path is None:
             return self.send_json(404, {"error": "Video not found."})
         size = path.stat().st_size
         start, end, status = 0, size - 1, 200
@@ -109,7 +116,7 @@ class Handler(BaseHTTPRequestHandler):
             status = 206
         length = end - start + 1
         self.send_response(status)
-        self.send_header("Content-Type", mimetypes.guess_type("video.mp4")[0] or "video/mp4")
+        self.send_header("Content-Type", mimetypes.guess_type(path.name)[0] or "application/octet-stream")
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Content-Length", str(length))
         if status == 206:
@@ -140,34 +147,31 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > MAX_UPLOAD + 2_000_000:
                 return self.send_json(413, {"error": f"Upload must be under {MAX_UPLOAD // (1024 * 1024)} MB."})
-            form = cgi.FieldStorage(
-                fp=self.rfile,
-                headers=self.headers,
-                environ={"REQUEST_METHOD": "POST", "CONTENT_TYPE": self.headers.get("Content-Type", ""),
-                         "CONTENT_LENGTH": str(length)},
+            raw = self.rfile.read(length)
+            boundary_message = (
+                b"Content-Type: " + self.headers.get("Content-Type", "").encode("ascii", "replace")
+                + b"\r\nMIME-Version: 1.0\r\n\r\n" + raw
             )
-            item = form["video"] if "video" in form else None
-            if item is None or not getattr(item, "filename", None):
+            form = BytesParser(policy=email_policy).parsebytes(boundary_message)
+            item = next((part for part in form.iter_parts()
+                         if part.get_content_disposition() == "form-data"
+                         and part.get_param("name", header="content-disposition") == "video"), None)
+            if item is None or not item.get_filename():
                 return self.send_json(400, {"error": "Choose a video file."})
-            filename = Path(item.filename).name
+            filename = Path(item.get_filename()).name
             ext = Path(filename).suffix.lower()
             if ext not in ALLOWED_EXTENSIONS:
                 return self.send_json(415, {"error": "Use MP4, MOV, MKV, WebM, AVI, or M4V."})
             video_id = uuid.uuid4().hex
             folder = DATA / video_id
             folder.mkdir(parents=True, exist_ok=False)
-            source = folder / "source"
-            written = 0
-            with source.open("wb") as out:
-                while True:
-                    chunk = item.file.read(1024 * 1024)
-                    if not chunk:
-                        break
-                    written += len(chunk)
-                    if written > MAX_UPLOAD:
-                        shutil.rmtree(folder, ignore_errors=True)
-                        return self.send_json(413, {"error": "Video exceeds the upload limit."})
-                    out.write(chunk)
+            source = folder / ("source" + ext)
+            media = item.get_payload(decode=True) or b""
+            written = len(media)
+            if written == 0 or written > MAX_UPLOAD:
+                shutil.rmtree(folder, ignore_errors=True)
+                return self.send_json(413, {"error": "Video is empty or exceeds the upload limit."})
+            source.write_bytes(media)
             duration = None
             probe = shutil.which("ffprobe")
             if probe:
@@ -193,8 +197,8 @@ class Handler(BaseHTTPRequestHandler):
             video_id = str(payload.get("videoId", ""))
             if not VIDEO_ID.fullmatch(video_id):
                 return self.send_json(400, {"error": "Invalid video ID."})
-            source = DATA / video_id / "source"
-            if not source.is_file():
+            source = self.video_source(video_id)
+            if source is None:
                 return self.send_json(404, {"error": "Video not found."})
             start, end = float(payload.get("start", 0)), float(payload.get("end", 0))
             if start < 0 or end <= start or end - start > 60 * 60 * 8:
