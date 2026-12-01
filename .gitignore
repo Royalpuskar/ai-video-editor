@@ -1,0 +1,4 @@
+.frameforge-data/
+__pycache__/
+.env
+*.mp4
