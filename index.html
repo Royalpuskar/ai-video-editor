@@ -1,192 +1,47 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101114">
-  <title>Frameforge — Video Editor</title>
-  <style>
-    :root{color-scheme:dark;--bg:#101114;--panel:#17191e;--line:#2b2e36;--muted:#9297a4;--text:#f4f5f7;--accent:#a78bfa;--accent2:#7c5ce7;--green:#a8e6c1;font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}button,input{font:inherit}button{color:inherit;cursor:pointer}.app{max-width:1440px;margin:auto;padding:22px 28px 30px}.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:750;letter-spacing:-.03em}.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#c4b5fd,#7856e8);display:grid;place-items:center;color:#15121f;font-size:15px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:0}.actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:#202228;border-radius:8px;padding:9px 13px;font-weight:620}.btn:hover{border-color:#575b68}.btn.primary{background:var(--accent);color:#171222;border-color:var(--accent);font-weight:750}.btn:disabled{opacity:.45;cursor:not-allowed}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:20px}.main{min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}.preview-panel{padding:14px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.panel-head h2,.side h2{font-size:13px;margin:0;font-weight:680}.hint{font-size:11px;color:var(--muted)}.preview{height:min(55vh,510px);min-height:260px;position:relative;display:grid;place-items:center;background:#090a0c;border-radius:8px;overflow:hidden}.preview video{display:none;width:100%;height:100%;object-fit:contain}.empty{max-width:270px;padding:20px;text-align:center;color:var(--muted)}.empty-icon{font-size:28px;color:#c5b5ff;margin-bottom:8px}.empty strong{display:block;color:#e9e8ee;font-size:14px;margin-bottom:3px}.controls{display:flex;align-items:center;gap:12px;margin-top:12px}.icon-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:#202228}.time{font-variant-numeric:tabular-nums;color:#d5d6dc;font-size:12px;min-width:90px}.seek{flex:1;accent-color:var(--accent);min-width:50px}.timeline{margin-top:16px;padding:15px}.timeline-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.timeline-head h2{font-size:13px;margin:0}.track{height:62px;border:1px solid var(--line);border-radius:8px;background:#121318;position:relative;overflow:hidden}.clip{position:absolute;inset:7px 8px;border-radius:6px;background:linear-gradient(90deg,#6044b7,#9376ed);display:flex;align-items:center;padding:0 13px;font-size:12px;font-weight:650;color:white;white-space:nowrap;overflow:hidden}.track.empty-track{display:grid;place-items:center;color:#777b86;font-size:12px}.trim-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:15px}.trim-label{display:flex;justify-content:space-between;color:#c5c7ce;font-size:11px;margin-bottom:4px}.trim-label output{color:var(--muted);font-variant-numeric:tabular-nums}.range{width:100%;accent-color:var(--accent)}.side{display:flex;flex-direction:column;gap:14px}.side .panel{padding:16px}.side p{color:var(--muted);font-size:12px;margin:8px 0 12px}.status{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:var(--green);background:#193026;border-radius:99px;padding:4px 8px}.status:before{content:'';width:6px;height:6px;background:#69d69a;border-radius:50%}.provider{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:12px}.provider strong{font-weight:600}.provider span{color:var(--muted);font-size:11px}.ai-note{border-left:2px solid var(--accent);padding-left:10px!important}.side .btn{width:100%;margin-top:8px}.file-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#24252c;border:1px solid #41434d;padding:10px 14px;border-radius:8px;color:#eee;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
-    @media(max-width:850px){.workspace{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.app{padding:16px}.preview{height:48vh}}@media(max-width:560px){.brand small{display:none}.topbar{align-items:flex-start}.actions .btn{padding:8px;font-size:12px}.side{grid-template-columns:1fr}.preview{min-height:220px}.trim-row{gap:8px}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114"><title>Frameforge — Local Video Editor</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#17191e;--line:#2b2e36;--muted:#9297a4;--text:#f4f5f7;--accent:#a78bfa;--green:#a8e6c1;font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}.app{max-width:1440px;margin:auto;padding:22px 28px 30px}.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:750;letter-spacing:-.03em}.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#c4b5fd,#7856e8);display:grid;place-items:center;color:#15121f}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:0}.actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:#202228;border-radius:8px;padding:9px 13px;font-weight:620}.btn:hover{border-color:#575b68}.btn.primary{background:var(--accent);color:#171222;border-color:var(--accent);font-weight:750}.btn:disabled{opacity:.45;cursor:not-allowed}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;margin-top:20px}.main{min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}.preview-panel{padding:14px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.panel-head h2,.side h2{font-size:13px;margin:0;font-weight:680}.hint{font-size:11px;color:var(--muted)}.preview{height:min(55vh,510px);min-height:250px;position:relative;display:grid;place-items:center;background:#090a0c;border-radius:8px;overflow:hidden}.preview video{display:none;width:100%;height:100%;object-fit:contain}.empty{max-width:290px;padding:20px;text-align:center;color:var(--muted)}.empty[hidden]{display:none}.empty-icon{font-size:28px;color:#c5b5ff;margin-bottom:8px}.empty strong{display:block;color:#e9e8ee;font-size:14px;margin-bottom:3px}.controls{display:flex;align-items:center;gap:12px;margin-top:12px}.icon-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:#202228}.time{font-variant-numeric:tabular-nums;color:#d5d6dc;font-size:12px;min-width:92px}.seek{flex:1;accent-color:var(--accent);min-width:50px}.timeline{margin-top:16px;padding:15px}.timeline-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.timeline-head h2{font-size:13px;margin:0}.track{height:62px;border:1px solid var(--line);border-radius:8px;background:#121318;position:relative;overflow:hidden}.clip{position:absolute;top:7px;bottom:7px;border-radius:6px;background:linear-gradient(90deg,#6044b7,#9376ed);display:flex;align-items:center;padding:0 13px;font-size:12px;font-weight:650;color:white;white-space:nowrap;overflow:hidden;min-width:4px}.track.empty-track{display:grid;place-items:center;color:#777b86;font-size:12px}.trim-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:15px}.trim-label{display:flex;justify-content:space-between;color:#c5c7ce;font-size:11px;margin-bottom:4px}.trim-label output{color:var(--muted);font-variant-numeric:tabular-nums}.range{width:100%;accent-color:var(--accent)}.side{display:flex;flex-direction:column;gap:14px}.side .panel{padding:16px}.side p{color:var(--muted);font-size:12px;margin:8px 0 12px}.status{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:var(--green);background:#193026;border-radius:99px;padding:4px 8px}.status.offline{color:#ffcf8d;background:#372c1c}.status:before{content:'';width:6px;height:6px;background:#69d69a;border-radius:50%}.status.offline:before{background:#edb25d}.provider{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:12px}.provider span{color:var(--muted);font-size:11px}.ai-note{border-left:2px solid var(--accent);padding-left:10px!important}.side .btn{width:100%;margin-top:8px}.side textarea{width:100%;min-height:88px;background:#111216;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px;resize:vertical}.result{white-space:pre-wrap;color:#dedce6;font-size:12px;max-height:240px;overflow:auto}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#24252c;border:1px solid #41434d;padding:10px 14px;border-radius:8px;color:#eee;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:min(90vw,680px);z-index:2}.toast.show{opacity:1}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.app{padding:16px}.preview{height:48vh}}@media(max-width:560px){.brand small{display:none}.topbar{align-items:flex-start}.actions .btn{padding:8px;font-size:12px}.side{grid-template-columns:1fr}.preview{min-height:210px}.trim-row{gap:8px}}
+</style>
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand"><div class="logo">▶</div><div>Frameforge<small>Local-first video studio</small></div></div>
-      <div class="actions">
-        <input id="fileInput" type="file" accept="video/*" hidden>
-        <button class="btn" id="importBtn">Import video</button>
-        <button class="btn primary" id="exportBtn" disabled>Export trim</button>
-      </div>
-    </header>
-    <div class="workspace">
-      <main class="main">
-        <section class="panel preview-panel">
-          <div class="panel-head"><h2>Preview</h2><span id="fileName" class="hint">No video loaded</span></div>
-          <div class="preview">
-            <video id="video" playsinline></video>
-            <div class="empty" id="empty"><div class="empty-icon">▣</div><strong>Your canvas is ready</strong>Import a video to preview and trim it. Your file stays in this browser.</div>
-          </div>
-          <div class="controls">
-            <button class="icon-btn" id="playBtn" aria-label="Play or pause" disabled>▶</button>
-            <span class="time"><span id="currentTime">00:00</span> / <span id="duration">00:00</span></span>
-            <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek" disabled>
-          </div>
-        </section>
-        <section class="panel timeline">
-          <div class="timeline-head"><h2>Timeline</h2><span class="hint">Single clip · trim range</span></div>
-          <div class="track empty-track" id="track"><span>Import a video to add it to the timeline</span></div>
-          <div class="trim-row">
-            <label><span class="trim-label">In point <output id="inLabel">00:00</output></span><input class="range" id="trimIn" type="range" min="0" max="1000" value="0" disabled></label>
-            <label><span class="trim-label">Out point <output id="outLabel">00:00</output></span><input class="range" id="trimOut" type="range" min="0" max="1000" value="1000" disabled></label>
-          </div>
-        </section>
-      </main>
-      <aside class="side">
-        <section class="panel">
-          <h2>AI assistant</h2><p>Plan edits, generate captions, or draft a shot list with your chosen AI provider.</p>
-          <div class="status">Provider ready to connect</div>
-          <div class="provider"><div><strong>Provider integration</strong><br><span>Server-side adapter recommended</span></div><span>Not connected</span></div>
-          <p class="ai-note">Token capacity and cost are set by your AI provider and plan. This project does not promise unlimited or billions of tokens.</p>
-          <button class="btn" id="aiInfo">Integration notes</button>
-        </section>
-        <section class="panel">
-          <h2>Project</h2><p>Preview and trim one local video clip.</p>
-          <div class="provider"><strong>Media</strong><span id="mediaStatus">No source</span></div>
-          <div class="provider"><strong>Trim length</strong><span id="trimLength">—</span></div>
-        </section>
-      </aside>
-    </div>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script>
-    const $ = (id) => document.getElementById(id);
-    const video = $('video');
-    const input = $('fileInput');
-    let objectUrl = null;
-    let duration = 0;
-    let inPoint = 0;
-    let outPoint = 0;
-    let recording = null;
-    let chunks = [];
-    const fmt = (seconds) => {
-      if (!Number.isFinite(seconds)) return '00:00';
-      const total = Math.max(0, Math.floor(seconds));
-      return String(Math.floor(total / 60)).padStart(2,'0') + ':' + String(total % 60).padStart(2,'0');
-    };
-    const showToast = (message) => {
-      const toast = $('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(showToast.timer);
-      showToast.timer = setTimeout(() => toast.classList.remove('show'), 3000);
-    };
-    $('importBtn').addEventListener('click', () => input.click());
-    input.addEventListener('change', () => {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-      objectUrl = URL.createObjectURL(file);
-      video.src = objectUrl;
-      $('fileName').textContent = file.name;
-      $('fileName').title = file.name;
-      $('mediaStatus').textContent = file.type || 'Video';
-      $('empty').hidden = true;
-      video.style.display = 'block';
-      video.load();
-    });
-    video.addEventListener('loadedmetadata', () => {
-      duration = Number.isFinite(video.duration) ? video.duration : 0;
-      inPoint = 0; outPoint = duration;
-      ['playBtn','seek','trimIn','trimOut','exportBtn'].forEach(id => $(id).disabled = duration <= 0);
-      $('duration').textContent = fmt(duration);
-      $('trimIn').value = 0;
-      $('trimOut').value = 1000;
-      $('trimIn').max = '1000'; $('trimOut').max = '1000';
-      drawTimeline();
-      updateTrim();
-    });
-    function drawTimeline() {
-      $('track').className = 'track';
-      $('track').innerHTML = '<div class="clip"><span class="file-name"></span></div>';
-      $('track').querySelector('.file-name').textContent = $('fileName').textContent;
-    }
-    function updateTrim() {
-      $('inLabel').value = fmt(inPoint);
-      $('outLabel').value = fmt(outPoint);
-      $('inLabel').textContent = fmt(inPoint);
-      $('outLabel').textContent = fmt(outPoint);
-      $('trimLength').textContent = fmt(Math.max(0, outPoint - inPoint));
-      if (video.currentTime < inPoint || video.currentTime > outPoint) video.currentTime = inPoint;
-    }
-    $('trimIn').addEventListener('input', () => {
-      inPoint = Number($('trimIn').value) / 1000 * duration;
-      if (inPoint >= outPoint) { inPoint = Math.max(0, outPoint - .1); $('trimIn').value = String(inPoint / duration * 1000); }
-      updateTrim();
-    });
-    $('trimOut').addEventListener('input', () => {
-      outPoint = Number($('trimOut').value) / 1000 * duration;
-      if (outPoint <= inPoint) { outPoint = Math.min(duration, inPoint + .1); $('trimOut').value = String(outPoint / duration * 1000); }
-      updateTrim();
-    });
-    $('playBtn').addEventListener('click', async () => {
-      if (video.paused) {
-        if (video.currentTime < inPoint || video.currentTime >= outPoint) video.currentTime = inPoint;
-        try { await video.play(); } catch { showToast('Playback could not start. Try again.'); }
-      } else video.pause();
-    });
-    video.addEventListener('play', () => $('playBtn').textContent = 'Ⅱ');
-    video.addEventListener('pause', () => $('playBtn').textContent = '▶');
-    video.addEventListener('timeupdate', () => {
-      $('currentTime').textContent = fmt(video.currentTime);
-      $('seek').value = duration ? String(video.currentTime / duration * 1000) : '0';
-      if (recording && video.currentTime >= outPoint) { video.pause(); if (recording.state === 'recording') recording.stop(); }
-      else if (video.currentTime >= outPoint && !video.paused) { video.pause(); video.currentTime = inPoint; }
-    });
-    $('seek').addEventListener('input', () => {
-      const t = Number($('seek').value) / 1000 * duration;
-      video.currentTime = Math.max(inPoint, Math.min(outPoint, t));
-    });
-    $('exportBtn').addEventListener('click', async () => {
-      if (!video.captureStream || !window.MediaRecorder) {
-        showToast('Trim export is not supported in this browser yet.');
-        return;
-      }
-      const stream = video.captureStream();
-      const mime = ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(type => MediaRecorder.isTypeSupported(type));
-      chunks = [];
-      try {
-        recording = new MediaRecorder(stream, mime ? {mimeType:mime} : undefined);
-        recording.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-        recording.onstop = () => {
-          const blob = new Blob(chunks, {type: recording.mimeType || 'video/webm'});
-          const link = document.createElement('a');
-          link.href = URL.createObjectURL(blob);
-          link.download = 'frameforge-trim.webm';
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-          stream.getTracks().forEach(track => track.stop());
-          recording = null;
-          $('exportBtn').disabled = false;
-          $('exportBtn').textContent = 'Export trim';
-          showToast('Trim exported as WebM.');
-        };
-        $('exportBtn').disabled = true;
-        $('exportBtn').textContent = 'Recording…';
-        video.currentTime = inPoint;
-        await new Promise(resolve => video.addEventListener('seeked', resolve, {once:true}));
-        recording.start();
-        await video.play();
-      } catch (error) {
-        recording = null;
-        $('exportBtn').disabled = false;
-        $('exportBtn').textContent = 'Export trim';
-        showToast('Could not export this clip in the current browser.');
-      }
-    });
-    $('aiInfo').addEventListener('click', () => showToast('Connect AI through a secure server adapter; never put provider keys in this page.'));
-  </script>
-</body>
-</html>
+<div class="app">
+<header class="topbar"><div class="brand"><div class="logo">▶</div><div>Frameforge<small>Local-first video studio</small></div></div>
+<div class="actions"><input id="fileInput" type="file" accept="video/*" hidden><button class="btn" id="importBtn">Import video</button><button class="btn primary" id="exportBtn" disabled>Export MP4</button></div></header>
+<div class="workspace"><main class="main">
+<section class="panel preview-panel"><div class="panel-head"><h2>Preview</h2><span id="fileName" class="hint">No video loaded</span></div>
+<div class="preview"><video id="video" playsinline controls></video><div class="empty" id="empty"><div class="empty-icon">▣</div><strong>Your canvas is ready</strong>Import a video to preview and trim it. Files stay on this machine.</div></div>
+<div class="controls"><button class="icon-btn" id="playBtn" aria-label="Play or pause" disabled>▶</button><span class="time"><span id="currentTime">00:00</span> / <span id="duration">00:00</span></span><input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek" disabled></div></section>
+<section class="panel timeline"><div class="timeline-head"><h2>Timeline</h2><span class="hint">Single clip · trim range</span></div><div class="track empty-track" id="track"><span>Import a video to add it to the timeline</span></div>
+<div class="trim-row"><label><span class="trim-label">In point <output id="inLabel">00:00</output></span><input class="range" id="trimIn" type="range" min="0" max="1000" value="0" disabled></label><label><span class="trim-label">Out point <output id="outLabel">00:00</output></span><input class="range" id="trimOut" type="range" min="0" max="1000" value="1000" disabled></label></div></section>
+</main><aside class="side">
+<section class="panel"><h2>AI edit planner</h2><p>Draft an edit plan with a server-configured OpenAI compatible provider.</p><div id="aiStatus" class="status offline">AI provider not configured</div><div class="provider"><strong>Server token cap</strong><span id="tokenCap">—</span></div><textarea id="prompt" placeholder="Describe the edit you want planned…"></textarea><button class="btn" id="askAi" disabled>Draft an edit plan</button><p class="ai-note">Provider limits and costs apply. API keys stay on the local server; this app does not promise unlimited or billions of tokens.</p><div id="aiResult" class="result"></div></section>
+<section class="panel"><h2>Project</h2><p>Video files remain in the local Frameforge data folder.</p><div class="provider"><strong>Media status</strong><span id="mediaStatus">No source</span></div><div class="provider"><strong>Trim length</strong><span id="trimLength">—</span></div><div class="provider"><strong>Export</strong><span id="ffmpegStatus">Checking FFmpeg…</span></div></section>
+</aside></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),video=$('video'),input=$('fileInput');
+let duration=0,inPoint=0,outPoint=0,videoId=null,uploading=false;
+const fmt=n=>{if(!Number.isFinite(n))return'00:00';n=Math.max(0,Math.floor(n));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+function toast(message){const e=$('toast');e.textContent=message;e.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove('show'),4000)}
+function drawTrack(){const track=$('track');track.className='track';track.innerHTML='<div class="clip" id="clip"><span></span></div>';track.querySelector('span').textContent=$('fileName').textContent;const clip=$('clip');clip.style.left=(inPoint/duration*100)+'%';clip.style.width=((outPoint-inPoint)/duration*100)+'%'}
+function updateTrim(){ $('inLabel').textContent=fmt(inPoint);$('outLabel').textContent=fmt(outPoint);$('trimLength').textContent=fmt(Math.max(0,outPoint-inPoint));if(video.currentTime<inPoint||video.currentTime>outPoint)video.currentTime=inPoint;drawTrack()}
+async function upload(file){if(!file)return;if(uploading)return;uploading=true;$('importBtn').disabled=true;$('mediaStatus').textContent='Uploading…';const form=new FormData();form.append('video',file,file.name);try{const res=await fetch('/api/upload',{method:'POST',body:form});const data=await res.json();if(!res.ok)throw new Error(data.error||'Upload failed');videoId=data.id;video.src=data.mediaUrl;video.load();$('fileName').textContent=data.name;$('fileName').title=data.name;$('empty').hidden=true;video.style.display='block';$('mediaStatus').textContent=(data.bytes/1024/1024).toFixed(1)+' MB';if(data.duration){duration=data.duration;setUpTimeline()}toast('Video ready. It is stored locally on this machine.')}catch(e){$('mediaStatus').textContent='No source';toast(e.message)}finally{uploading=false;$('importBtn').disabled=false;input.value=''}}
+function setUpTimeline(){inPoint=0;outPoint=duration;for(const id of ['playBtn','seek','trimIn','trimOut','exportBtn'])$(id).disabled=!duration;$('duration').textContent=fmt(duration);$('trimIn').value='0';$('trimOut').value='1000';drawTrack();updateTrim()}
+$('importBtn').onclick=()=>input.click();input.onchange=()=>upload(input.files&&input.files[0]);
+video.onloadedmetadata=()=>{if(Number.isFinite(video.duration)&&video.duration>0){duration=video.duration;setUpTimeline()}};
+$('trimIn').oninput=()=>{inPoint=Number($('trimIn').value)/1000*duration;if(inPoint>=outPoint){inPoint=Math.max(0,outPoint-.05);$('trimIn').value=String(inPoint/duration*1000)}updateTrim()};
+$('trimOut').oninput=()=>{outPoint=Number($('trimOut').value)/1000*duration;if(outPoint<=inPoint){outPoint=Math.min(duration,inPoint+.05);$('trimOut').value=String(outPoint/duration*1000)}updateTrim()};
+$('playBtn').onclick=async()=>{if(video.paused){if(video.currentTime<inPoint||video.currentTime>=outPoint)video.currentTime=inPoint;try{await video.play()}catch{toast('Playback could not start')}}else video.pause()};
+video.onplay=()=>$('playBtn').textContent='Ⅱ';video.onpause=()=>$('playBtn').textContent='▶';
+video.ontimeupdate=()=>{$('currentTime').textContent=fmt(video.currentTime);$('seek').value=duration?String(video.currentTime/duration*1000):'0';if(video.currentTime>=outPoint&&!video.paused){video.pause();video.currentTime=inPoint}};
+$('seek').oninput=()=>{video.currentTime=Math.max(inPoint,Math.min(outPoint,Number($('seek').value)/1000*duration))};
+$('exportBtn').onclick=async()=>{if(!videoId||outPoint<=inPoint)return;$('exportBtn').disabled=true;$('exportBtn').textContent='Rendering…';try{const res=await fetch('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId,start:inPoint,end:outPoint})});if(!res.ok){const d=await res.json();throw new Error(d.error||'Export failed')}const blob=await res.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='frameforge-export.mp4';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('MP4 export complete')}catch(e){toast(e.message)}finally{$('exportBtn').disabled=false;$('exportBtn').textContent='Export MP4'}};
+$('askAi').onclick=async()=>{const prompt=$('prompt').value.trim();if(!prompt)return toast('Add a prompt first');$('askAi').disabled=true;$('aiResult').textContent='Planning…';try{const res=await fetch('/api/ai/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});const data=await res.json();if(!res.ok)throw new Error(data.error||'AI request failed');$('aiResult').textContent=data.text||'The provider returned no text.'}catch(e){$('aiResult').textContent=e.message}finally{$('askAi').disabled=false}};
+fetch('/api/health').then(r=>r.json()).then(h=>{$('ffmpegStatus').textContent=h.ffmpeg?'Ready':'Install FFmpeg';$('aiStatus').textContent=h.aiConfigured?'AI provider connected':'AI provider not configured';$('aiStatus').classList.toggle('offline',!h.aiConfigured);$('askAi').disabled=!h.aiConfigured;$('tokenCap').textContent=h.maxAiOutputTokens+' max output tokens'}).catch(()=>$('ffmpegStatus').textContent='Server unavailable');
+</script></body></html>
